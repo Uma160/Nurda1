@@ -1,0 +1,162 @@
+/* --- ЦВЕТОВЫЕ ТЕМЫ --- */
+
+/* Тема 0: Светлая (по умолчанию) */
+[data-theme="0"] {
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --muted: #64748b;
+  --star: #f59e0b;
+  --star-inactive: #cbd5e1;
+  --shadow: rgba(0,0,0,0.05);
+}
+
+/* Тема 1: Тёмная */
+[data-theme="1"] {
+  --bg: #0f172a;
+  --text: #f8fafc;
+  --card-bg: #1e293b;
+  --border: #334155;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --muted: #94a3b8;
+  --star: #fbbf24;
+  --star-inactive: #475569;
+  --shadow: rgba(0,0,0,0.2);
+}
+
+/* Тема 2: Тёплая */
+[data-theme="2"] {
+  --bg: #fdf6e3;
+  --text: #333333;
+  --card-bg: #fffbf0;
+  --border: #e6dcc8;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --muted: #7a705c;
+  --star: #d97706;
+  --star-inactive: #d1c7b8;
+  --shadow: rgba(0,0,0,0.05);
+}
+
+/* --- БАЗОВЫЕ СТИЛИ --- */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Кнопка смены темы */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 2px 5px var(--shadow);
+  z-index: 100;
+}
+.theme-toggle:hover {
+  transform: scale(1.1) rotate(15deg);
+}
+
+header { text-align: center; margin-bottom: 30px; }
+h1 { font-size: 2rem; display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.subtitle { color: var(--muted); }
+main { max-width: 900px; width: 100%; }
+section { margin-bottom: 40px; }
+h2 { font-size: 1.3rem; display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
+
+/* Карточки */
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.rate-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 1px 3px var(--shadow);
+  transition: transform 0.2s, background 0.3s, border-color 0.3s;
+}
+.rate-card:hover { transform: translateY(-3px); }
+.rate-card .flag { font-size: 2rem; }
+.rate-card h3 { margin: 8px 0; font-size: 1rem; }
+.rate-card .price { font-size: 1.2rem; font-weight: bold; color: var(--accent); }
+
+/* Звездочки */
+.rate-card .fav-btn { 
+  background: none; 
+  border: none; 
+  font-size: 1.2rem; 
+  cursor: pointer; 
+  color: var(--star-inactive); 
+  transition: color 0.2s, transform 0.2s;
+}
+.rate-card .fav-btn:hover { transform: scale(1.2); }
+.rate-card .fav-btn.active { color: var(--star); }
+
+/* Поиск */
+.search-box { display: flex; gap: 10px; margin-bottom: 16px; }
+.search-box input { 
+  flex: 1; padding: 12px; 
+  border: 1px solid var(--border); 
+  border-radius: 8px; 
+  font-size: 1rem; 
+  background: var(--card-bg); 
+  color: var(--text); 
+}
+.search-box button { 
+  padding: 10px 20px; 
+  background: var(--accent); 
+  color: #fff; 
+  border: none; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.search-box button:hover { background: var(--accent-hover); }
+
+/* Результат и Избранное */
+.result-card { 
+  background: var(--card-bg); 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  padding: 20px; 
+}
+.favorites-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.fav-item { 
+  background: var(--card-bg); 
+  border: 1px solid var(--border); 
+  border-radius: 8px; 
+  padding: 10px 16px; 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  color: var(--text);
+}
+
+.hidden { display: none; }

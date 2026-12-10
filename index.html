@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Hub — Курсы валют</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="0">
+  
+  <!-- Кнопка смены темы -->
+  <button id="themeToggle" class="theme-toggle" title="Сменить тему">
+    <i class="bi bi-palette-fill"></i>
+  </button>
+
+  <header>
+    <h1><i class="bi bi-currency-exchange"></i> Currency Hub</h1>
+    <p class="subtitle">Актуальные курсы к кыргызскому сому</p>
+  </header>
+
+  <main>
+    <section class="rates-section">
+      <h2><i class="bi bi-table"></i> Основные курсы</h2>
+      <div id="ratesGrid" class="rates-grid"></div>
+    </section>
+
+    <section class="search-section">
+      <h2><i class="bi bi-search"></i> Поиск по стране</h2>
+      <div class="search-box">
+        <input type="text" id="countryInput" placeholder="Например: Япония, Турция">
+        <button id="searchBtn"><i class="bi bi-search"></i> Найти</button>
+      </div>
+      <div id="searchResult" class="result-card hidden"></div>
+    </section>
+
+    <section class="favorites-section">
+      <h2><i class="bi bi-star"></i> Избранное</h2>
+      <div id="favoritesList" class="favorites-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
